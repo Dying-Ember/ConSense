@@ -4,6 +4,12 @@
 
 交付介质根目录为 `E:\ConSense-Engineer-Delivery-20261102\`。交付介质只用于交接，换机或清理前须先备份到 NAS。
 
+## NAS 备份
+
+完整交付介质已备份至 NAS，逐文件 SHA-256 校验通过。具备共享访问权限的人员可向项目维护人获取备份位置和恢复说明。
+
+恢复时，先将整套介质从 NAS 复制到新的本地目录，核对文件大小和 SHA-256。再将该本地目录作为介质来源，按下文步骤恢复运行环境、模型和 SL 数据。
+
 ## 运行环境分片
 
 以下文件全在 `E:\ConSense-Engineer-Delivery-20261102\competition-assets\runtime-bundles\`。完整归档的大小、SHA-256 和分片顺序由 [runtime-manifest.json](../competition-assets/runtime-bundles/runtime-manifest.json) 记录。
