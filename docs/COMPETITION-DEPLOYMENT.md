@@ -1,14 +1,14 @@
 # 比赛五容器交付与部署（2026-11-02 冻结版说明）
 
-本页针对比赛演示交付。北京时间 2026-11-02 12:00 后不再修改、重建或替换本机已冻结的镜像和容器；以下导入与创建命令仅供**目标机器**准备，不应对冻结预演实例执行。五个镜像是启动壳，代码发布物、Linux/JRE/Python 运行环境、配置、模型、原件、数据库和数据目录需另行提供。**当前没有完整的自包含交付目录或经目标环境验证的一键部署**：H800/驱动、GPU/cgroup、现场 vLLM、完整数据和三个模块端到端结果仍待实测。
+本页针对比赛演示交付。北京时间 2026-11-02 12:00 后不再修改、重建或替换本机已冻结的容器；用户随后明确要求调整并重新打包 App 和 H2 镜像，使两者默认 Java 最大堆均为 32 GiB。以下导入与创建命令仅供**目标机器**准备，不应对冻结预演实例执行。五个镜像是启动壳，代码发布物、Linux/JRE/Python 运行环境、配置、模型、原件、数据库和数据目录需外置挂载。**当前没有完整的自包含交付目录或经目标环境验证的一键部署**：H800/驱动、GPU/cgroup、现场 vLLM、完整数据和三个模块端到端结果仍待实测。
 
 以 [OER 范围与执行规则](../ai_consense_service/docs/oer-scope-and-rules.md)、[当前实施交接](../ai_consense_service/docs/HANDOFF-ocr-embedding-rerank-20261008.md)及[容器化 spec](../ai_consense_service/docs/specs/competition-container-external-runtime-20261029.md)为准。本机 12:14:48 冻结对象的挂载快照可在本地 `.local/container-rehearsal-20261029/frozen-container-mounts-20261102-1214.json` 查阅；它只记录本机路径和挂载，不应原样当成比赛目录。已有 [五角色详细说明](../ai_consense_service/tools/offline_delivery/competition-delivery-guide.md) 的 release 路径、模型说明和部分验收描述可能早于本次冻结，以本页和实际交付清单为准。
 
-仓库 competition-assets/images/ 已整理五个 tar 和 SHA256SUMS；competition-assets/templates/ 是四份默认模板，competition-assets/drafting-pdf-reference/ 是尚待核对的历史图谱候选。其他运行环境、模型与纯 SL 数据须按最终清单单独提供；目录存在不等于可直接部署。
+仓库 `competition-assets/images/` 有五个 tar 和 `SHA256SUMS`，`competition-assets/templates/` 有四份默认模板，`competition-assets/drafting-pdf-reference/` 是尚待核对的历史图谱候选。模型、覆盖七版 SL 的两份集合快照及 Linux/JRE/Python 和角色工具的外置依赖按 [离线资产清单与恢复](OFFLINE-ASSETS.md) 从交付介质取得并核验。H2 初始化数据库、真实 Qwen 服务、现场配置、GPU 驱动和可写数据目录仍须准备。
 
 ## 1. 五个镜像及归档
 
-五个 tar 分别交付，其他资产逐文件交付，每个文件不得超过 50 GB。目标 Docker 离线导入前在交付目录核验发布者提供的 `SHA256SUMS`；再逐个导入，核对输出及镜像身份后再打标签。切勿因为 tar 小就认为全部程序或模型已包含在镜像中。现有 tar 及哈希在本机候选目录 `.local/container-rehearsal-20261029/ticket10-five-images-delivery-20261101-a1/`，尚未做独立目标导入实测。
+五个 tar 分别交付，其他资产逐文件交付，每个文件不得超过 50 GB。当前交付 tar 和哈希在 `competition-assets/images/`；目标 Docker 离线导入前核验 `SHA256SUMS`，再逐个导入，核对输出及镜像身份后再打标签。五包已在独立 containerd 中仅导入并读回配置，尚未在目标环境导入或运行业务。切勿因为 tar 小就认为全部程序或模型已包含在镜像中。
 
 ```sh
 # 在克隆的仓库根目录执行；如果发布资产被单独移动，请调整此路径。
@@ -18,31 +18,17 @@ sha256sum -c SHA256SUMS
 for role in app h2 qdrant source gpu; do docker load -i "$role.tar"; done
 ```
 
-| 角色 | 预演冻结镜像 ID | 建议标签 |
+| 角色 | 当前归档 OCI manifest 摘要 | 建议标签 |
 | --- | --- | --- |
-| App | `sha256:7ef8a66d1ea612a044b60a4e89e16257b5dbefb349e0f55122e211ce23412395` | `consense-competition/app:demo` |
-| H2 | `sha256:965d5a05d1c4de1cdb0cb0a1e334b3a980dc290846195e1085a83eac96c03e21` | `consense-competition/h2:demo` |
+| App | `sha256:e9161abc26282818aaaa7b5a600a2ee45ac33345ad6049b7d96e97105b081b4e` | `consense-competition/app:demo` |
+| H2 | `sha256:7516642587573ac6bf253b5772cbb5749d9b273bf664e50a159cb8bd08498c1f` | `consense-competition/h2:demo` |
 | Qdrant | `sha256:ee7f83e41b488aa85aabe49cbcee89bfbc50b05fb3b7db80859bdc8f83364bb9` | `consense-competition/qdrant:demo` |
 | Source | `sha256:c66fd5f63456746f52bb419a47b5ae9c8090eeadd7747e2a547a4c20d5132ecf` | `consense-competition/source:demo` |
 | GPU | `sha256:36e5d4e408c6ff56d0ff20afe179a59fdde3a393b82ca99daf3e837bc4f954d4` | `consense-competition/gpu:demo` |
 
-不同 Docker 版本对导入后 ID 的显示可能不同：先根据导入结果与归档清单核实，再 `docker tag <确认的镜像ID> <上表标签>`；不要猜测标签对应关系或覆盖已有同名版本。
+OCI manifest 摘要、镜像配置 ID 和 tar 的 SHA-256 是不同身份。App 和 H2 的旧预演镜像 ID 不代表本次重新打包的归档；应以当前归档和 `SHA256SUMS` 为准。先根据目标环境导入结果与归档清单核实，再 `docker tag <确认的镜像ID> <上表标签>`；不要猜测标签对应关系或覆盖已有同名版本。
 
-如确需重新从**指定 Docker daemon 的现有镜像**导出 tar，可以在导出机执行下列示意命令；替换 `DOCKER_HOST` 与角色身份，必须先核对 daemon 和镜像身份，不能对运行容器执行 `docker commit` 或修改镜像：
-
-```sh
-# 在导出机上设置一个可写的独立交付目录，按实际情况更换路径。
-DEPLOY_ROOT="/path/to/consense-delivery"
-mkdir -p "$DEPLOY_ROOT/images"
-DOCKER_HOST=unix:///run/consense-docker/docker.sock docker image inspect sha256:7ef8a66d1ea612a044b60a4e89e16257b5dbefb349e0f55122e211ce23412395
-DOCKER_HOST=unix:///run/consense-docker/docker.sock docker image save -o "$DEPLOY_ROOT/images/app.tar" sha256:7ef8a66d1ea612a044b60a4e89e16257b5dbefb349e0f55122e211ce23412395
-# H2、Qdrant、Source、GPU 分别用上表对应的已核实镜像 ID 导出为同名 tar。
-cd "$DEPLOY_ROOT/images"
-sha256sum app.tar h2.tar qdrant.tar source.tar gpu.tar > SHA256SUMS
-sha256sum -c SHA256SUMS
-```
-
-这里的 daemon 路径只属于本机预演；其他主机使用自己的 Docker 连接。已有归档优先复用，本命令没有在目标环境重跑。导出并校验五个 tar 后仍须检查每个文件大小和完整外置资产。
+优先复用已发布归档。旧预演 daemon 中的镜像是历史对象，不应直接重新导出并覆盖当前 App 或 H2 归档。导入前后仍须检查文件大小、身份和完整外置资产。
 
 ## 2. 目录、相对路径和挂载
 
@@ -68,19 +54,15 @@ printf '%s\n' "$DEPLOY_ROOT"
 | GPU | `/runtime/tools`、`/runtime/envs/retrieval`、`/runtime/ocr-envs/{paddle,mineru}`、`/runtime/models`、`/runtime/ocr-models/*`、`/runtime/ocr-config`，只读；`/runtime/data/gpu`、`/runtime/tmp/gpu` 及符合运行时要求的 `/delegated` 可写 | 同时提供 BGE-M3、reranker、Paddle R76、重训 R153 adapter **及** MinerU 基础模型/ONNX、layout、配置、依赖和 tokenizer。R153 重训产物不等于原已删除权重。设备驱动应由现场 NVIDIA 运行时提供，不带本机 WSL 驱动。 |
 | 系统运行环境 | 各角色的 `/usr`、`/etc/ld.so.cache` 及 App/H2 JRE，只读 | 本机镜像依赖外置 Linux 用户态；GPU 的 `/usr` 与其他角色不同。必须准备与目标 Linux ABI、Python/JRE 及原符号链接兼容的运行树并核验可执行权限。 |
 
-具体的本机来源、容器内目标和候选缺项见本地 `.local/container-rehearsal-20261029/ticket10-delivery-next-20261102-a1/MOUNT-MAPPING.md`、`README.md`；这些文件仅定位候选，不证明它们已进入仓库或交付包。固有的绝对路径（包括 SL catalog、索引和来源引用）需要按目标布局重写并验证，不等于复制目录后自动可用。保留文件模式、软链接与许可证；运行状态、凭据和历史项目数据不应混入预置资产。七版 SL 的纯数据可供不同项目选择，每个项目只选一版；项目资料及向量分别按项目和来源版本隔离。
+具体的本机来源、容器内目标和候选缺项见本地 `.local/container-rehearsal-20261029/ticket10-delivery-next-20261102-a1/MOUNT-MAPPING.md`、`README.md`；这些文件仅定位候选，不证明它们已进入仓库或交付包。固有的绝对路径（包括 SL catalog、索引和来源引用）需要按目标布局重写并验证，不等于复制目录后自动可用。保留文件模式、软链接与许可证；运行状态、凭据和历史项目数据不应混入预置资产。现有 `six` 快照是包含六个版本的一个集合，`competition` 快照是比赛版 Batch 02；七版 SL 的纯数据可供不同项目选择，每个项目只选一版。历史记录证明曾隔离恢复并核对快照，不证明真实检索或目标环境恢复成功；项目资料及向量分别按项目和来源版本隔离。
 
-### Git LFS 权重下载与还原
+### 从交付介质恢复离线资产
 
-仓库中使用 Git LFS 保存大模型、SL 快照及大型索引数据。目标 Linux 安装 Git LFS 后，在仓库根目录运行以下命令。超过 GitHub 单文件上限的模型按顺序分片保存；还原程序校验每片和整份原始模型的 SHA-256，再写入约定的模型路径。目标目录若已有内容不同的模型，程序会停止而不会覆盖。请预留足够空间同时容纳分片和还原后的文件。
+21.77 GB 的运行分片通过交付介质提供。仓库中另有 17 个历史 Git LFS 指针，对应的大模型、SL 快照和来源文件也从同一介质取得。文件位置、校验和恢复命令见 [离线资产清单与恢复](OFFLINE-ASSETS.md)。
 
-```sh
-git lfs install
-git lfs pull
-python3 scripts/restore-competition-models.py
-```
+`competition-assets/models/split-models.json` 记录分片顺序、大小及 SHA-256。按原相对路径恢复后，还需将模型目录按第 2 节挂入 GPU。SL 来源清单包含与原哈希绑定的历史路径，须按目标挂载重新绑定并验证。
 
-`competition-assets/models/split-models.json` 记录分片顺序、大小及 SHA-256；按原相对路径恢复后，还需将模型目录按第 2 节挂入 GPU。SL 来源清单包含与原哈希绑定的历史路径，须按目标挂载重新绑定并验证，不能直接修改后继续沿用旧哈希。LFS 指针、成功下载和文件校验均不等于目标机器已启动或业务验收通过。
+`competition-assets/runtime-bundles/runtime-manifest.json` 记录外置运行环境的分片和归档哈希。解压、挂载与权限要求见 [运行环境分片说明](../competition-assets/runtime-bundles/README.md)。OCR 的公开候选配置改用了可分发字体，部署时须重新计算 native 配置及所有上层校验值，并在目标环境验证 OCR。
 
 ## 3. 网络、端口和 Qwen
 
@@ -159,7 +141,7 @@ CONSENSE_QDRANT_API_KEY_FILE=<容器内独立密钥文件绝对路径>
 
 ## 4. 创建、启动与权限
 
-提供目标 Linux 所需 Docker、NVIDIA 驱动及容器运行时。现场准备 GPU 设备、容器自身 ID、UUID、cgroup v2 委派、共享 socket、配置文件和各角色数据目录；预演 GPU 配置中的 CID、路径和 WSL 驱动不能直接复制。全部运行进程使用 `consense:consense`（UID/GID 10001）；可写目录须在运行前由现场存储管理员赋予实际权限。预演 App 最大堆为 32 GiB，H2 16 GiB；按现场 RAM 为堆外、检索/OCR 和宿主预留空间，结合实际配额决定 CPU 和内存限制。
+提供目标 Linux 所需 Docker、NVIDIA 驱动及容器运行时。现场准备 GPU 设备、容器自身 ID、UUID、cgroup v2 委派、共享 socket、配置文件和各角色数据目录；预演 GPU 配置中的 CID、路径和 WSL 驱动不能直接复制。全部运行进程使用 `consense:consense`（UID/GID 10001）；可写目录须在运行前由现场存储管理员赋予实际权限。当前交付 App 和 H2 镜像默认 Java 最大堆均为 32 GiB；此前预演 H2 的 16 GiB 是历史设置。Java 堆不等于容器总内存上限，须按现场 RAM 为堆外、检索/OCR 和宿主预留空间，并结合实际配额决定 CPU 和内存限制。
 
 已提供的 `ai_consense_service/tools/offline_delivery/competition-create-role.sh` 只是参数化 `docker create` 入口：`sh competition-create-role.sh app|h2|qdrant|source|gpu [docker create 选项...]`。它固定非 root 身份，并不生成模型配置、所有挂载、设备/cgroup、密钥或启动服务；现有[详细说明](../ai_consense_service/tools/offline_delivery/competition-delivery-guide.md)有 H2 单角色示例。它不能作为完整一键部署。依次准备 H2、Qdrant、GPU、Source、App；先逐个核对命令、文件、网络和权限，再由现场启动对应对象，总数不得超过五个。受控升级前先处理在途任务，保留数据和失败记录。
 

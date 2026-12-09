@@ -1,0 +1,155 @@
+{
+  "assets": [
+    {
+      "byteCount": 12092,
+      "kind": "model",
+      "path": "/runtime/ocr-models/paddle-layout/README.md",
+      "sha256": "08b60d8d7a14ddfbe29bcef9e2c2c75bf012bb0412f4e41a2bdfe5687a741dc7"
+    },
+    {
+      "byteCount": 1196890,
+      "kind": "model",
+      "path": "/runtime/ocr-models/paddle-layout/inference.json",
+      "sha256": "2b68367c5b312a03de5a6e1642c597c8f95165a7e40cd59c6700cf4a5042f4fd"
+    },
+    {
+      "byteCount": 130806572,
+      "kind": "model",
+      "path": "/runtime/ocr-models/paddle-layout/inference.pdiparams",
+      "sha256": "70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137"
+    },
+    {
+      "byteCount": 1482,
+      "kind": "model",
+      "path": "/runtime/ocr-models/paddle-layout/inference.yml",
+      "sha256": "506fcfac13b3b546ae40d7886b44126420f392adb694e3f8bb6a6286a1f90fdc"
+    },
+    {
+      "byteCount": 5074864,
+      "kind": "runtime",
+      "path": "/runtime/ocr-models/runtime-assets/DroidSansFallbackFull.ttf",
+      "sha256": "8a4dea0899424438af25a6f1f6eb61e5d111d85367eece0a5d30170861ae6b2e"
+    },
+    {
+      "byteCount": 14842,
+      "kind": "runtime",
+      "path": "/runtime/tools/vetting_eval/paddle_native_server.py",
+      "sha256": "257996e45f96523809b8d37875fca83676aff56c40fa5d9298dd82972498a7aa"
+    },
+    {
+      "byteCount": 17372,
+      "kind": "runtime",
+      "path": "/runtime/tools/vetting_eval/paddle_native_capture.py",
+      "sha256": "cbd79c8d14fdb89aadc4f709189be56c2af66ae60e2e2568e86afe8d22cfba2c"
+    },
+    {
+      "byteCount": 27785,
+      "kind": "runtime",
+      "path": "/runtime/ocr-envs/paddle/lib/python3.12/site-packages/paddlex/inference/models/doc_vlm/predictor.py",
+      "sha256": "9353a5fa81c1bd57a1e5f2e6bdad0e24c4ed1caccd765f4b5bb127e906e1c45c"
+    },
+    {
+      "byteCount": 84969,
+      "kind": "runtime",
+      "path": "/runtime/ocr-envs/paddle/lib/python3.12/site-packages/paddlex/inference/models/common/transformers/generation/utils.py",
+      "sha256": "87614b432a7abb2b9c7b2717ffcb1ac3a3e9fafbee3d94fae0c57d7a78fe4b09"
+    },
+    {
+      "byteCount": 18227,
+      "kind": "runtime",
+      "path": "/runtime/ocr-envs/paddle/lib/python3.12/site-packages/paddleocr/_pipelines/paddleocr_vl.py",
+      "sha256": "2a411338b652ca6534861f52b380bae03d4ebcdbd20d9806bfbc3c8d3ecb0c2b"
+    },
+    {
+      "byteCount": 25381,
+      "path": "/runtime/ocr-models/paddle-vl/added_tokens.json",
+      "sha256": "f59f889088e0fe21c523e7cf121bb6dca3b0bb148cb7159fbb4572c74dfc5644"
+    },
+    {
+      "byteCount": 1474,
+      "path": "/runtime/ocr-models/paddle-vl/chat_template.jinja",
+      "sha256": "2f27812dab7f333e471884e0c803d807f11953d5453140dfb1aaba234f872bc8"
+    },
+    {
+      "byteCount": 2059,
+      "path": "/runtime/ocr-models/paddle-vl/config.json",
+      "sha256": "ce7f4565f8b1db78532ad5d1b9ebe55c2139d49bd4cb04778b580a08a598f171"
+    },
+    {
+      "byteCount": 8104,
+      "path": "/runtime/ocr-models/paddle-vl/configuration_paddleocr_vl.py",
+      "sha256": "753dd93654c3a9c8c85a3eaee1e3092dd12591b0f2dce0305e1abfb7a41ff160"
+    },
+    {
+      "byteCount": 133,
+      "path": "/runtime/ocr-models/paddle-vl/generation_config.json",
+      "sha256": "a6701d78ab3b4d972307cdec3b69d4c13f46e0d5140514f50ab7d84259324b94"
+    },
+    {
+      "byteCount": 25032,
+      "path": "/runtime/ocr-models/paddle-vl/image_processing_paddleocr_vl.py",
+      "sha256": "a4fa521b9cb16e207f94b7f2d16427771776dfc634420d319fc4916ee58049ec"
+    },
+    {
+      "byteCount": 43,
+      "path": "/runtime/ocr-models/paddle-vl/inference.yml",
+      "sha256": "1587aece2d6442366efce34161d5f7d5f67f09ebfbf043168e5fade892c2780e"
+    },
+    {
+      "byteCount": 11376,
+      "path": "/runtime/ocr-models/paddle-vl/LICENSE",
+      "sha256": "b8c4d7deccd236af023af1c88c4d4e8f0fc2f41914e0fb23a3ec9678fb5a8456"
+    },
+    {
+      "byteCount": 1917255968,
+      "path": "/runtime/ocr-models/paddle-vl/model.safetensors",
+      "sha256": "fcf5c8a01658e94f8ef5d2819b13e6d115808894db03effd548eeb80bfc27020"
+    },
+    {
+      "byteCount": 103889,
+      "path": "/runtime/ocr-models/paddle-vl/modeling_paddleocr_vl.py",
+      "sha256": "c5013dff57ca8b87dc1de64d0fd839a44313de09d230a4fb2d08289d2cad5111"
+    },
+    {
+      "byteCount": 641,
+      "path": "/runtime/ocr-models/paddle-vl/preprocessor_config.json",
+      "sha256": "111872ab1e8bb7fd040ac5087bfced7ab8f011f02139b088cba294964c3b1d0e"
+    },
+    {
+      "byteCount": 12253,
+      "path": "/runtime/ocr-models/paddle-vl/processing_paddleocr_vl.py",
+      "sha256": "e29cb1e5f275f2bd3ce051bd5c9983a33894e693b2823a0e13d4c07c8c4f9e13"
+    },
+    {
+      "byteCount": 137,
+      "path": "/runtime/ocr-models/paddle-vl/processor_config.json",
+      "sha256": "1568858960a9760c54431dae693a6152e601ff55cdf6d2eab97a4a99958faea0"
+    },
+    {
+      "byteCount": 1151,
+      "path": "/runtime/ocr-models/paddle-vl/special_tokens_map.json",
+      "sha256": "d3a125c03103deb2acaf7730791bdbbf196f620e5a2213b664511ff9b4b25bab"
+    },
+    {
+      "byteCount": 11189060,
+      "path": "/runtime/ocr-models/paddle-vl/tokenizer.json",
+      "sha256": "c8a215a59183d0d0781adc33bacd3ce6162716f7fd568fb30234a74d69803a7d"
+    },
+    {
+      "byteCount": 1614363,
+      "path": "/runtime/ocr-models/paddle-vl/tokenizer.model",
+      "sha256": "34ef7db83df785924fb83d7b887b6e822a031c56e15cff40aaf9b982988180df"
+    },
+    {
+      "byteCount": 186947,
+      "path": "/runtime/ocr-models/paddle-vl/tokenizer_config.json",
+      "sha256": "1f979337347cc0cb72a6282d8a23ed183539aa81a87a906f022aee2bab83c7c5"
+    }
+  ],
+  "fontPath": "/runtime/ocr-models/runtime-assets/DroidSansFallbackFull.ttf",
+  "layoutModelDir": "/runtime/ocr-models/paddle-layout",
+  "maxNewTokens": 8192,
+  "precision": "bf16",
+  "schema": "consense.paddle-native-provider.v1",
+  "vlmModelDir": "/runtime/ocr-models/paddle-vl"
+}

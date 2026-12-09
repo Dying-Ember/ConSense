@@ -1,0 +1,12 @@
+{
+  "model": {
+    "base_dir": "/runtime/data/gpu/mineru-models",
+    "source": "local",
+    "small_backend": "onnx",
+    "vlm": {
+      "engine": "vllm",
+      "server_url": "",
+      "max_concurrency": 1
+    }
+  }
+}
