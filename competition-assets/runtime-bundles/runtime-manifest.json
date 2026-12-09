@@ -1,0 +1,294 @@
+{
+  "models": [
+    {
+      "path": "app-font.tar.gz",
+      "size": 183420901,
+      "sha256": "ee1464203e60aa86089b1f75045e4d4b3782fe8d7280fcacc0806964dbf36240",
+      "parts": [
+        {
+          "path": "app-font.tar.gz.part-000",
+          "size": 183420901,
+          "sha256": "ee1464203e60aa86089b1f75045e4d4b3782fe8d7280fcacc0806964dbf36240"
+        }
+      ]
+    },
+    {
+      "path": "app-logging-config.tar.gz",
+      "size": 974,
+      "sha256": "63a5a511622b08d38e070e323a733b7248b92d1f122766e5c4d6fa3738b9af55",
+      "parts": [
+        {
+          "path": "app-logging-config.tar.gz.part-000",
+          "size": 974,
+          "sha256": "63a5a511622b08d38e070e323a733b7248b92d1f122766e5c4d6fa3738b9af55"
+        }
+      ]
+    },
+    {
+      "path": "app-renderer-config.tar.gz",
+      "size": 339,
+      "sha256": "61b8ab9a19cfb04676e8aab284fe4d5f3ab582a318aeb8ec0e6c6e1d5fec98ac",
+      "parts": [
+        {
+          "path": "app-renderer-config.tar.gz.part-000",
+          "size": 339,
+          "sha256": "61b8ab9a19cfb04676e8aab284fe4d5f3ab582a318aeb8ec0e6c6e1d5fec98ac"
+        }
+      ]
+    },
+    {
+      "path": "common-etc.tar.gz",
+      "size": 5957,
+      "sha256": "d26b4ad3f85981ef51a5feac99cee21eae3c0b10440e2876e1ff812cb9ce6852",
+      "parts": [
+        {
+          "path": "common-etc.tar.gz.part-000",
+          "size": 5957,
+          "sha256": "d26b4ad3f85981ef51a5feac99cee21eae3c0b10440e2876e1ff812cb9ce6852"
+        }
+      ]
+    },
+    {
+      "path": "common-rootfs.tar.gz",
+      "size": 148896372,
+      "sha256": "1064891aaf98ec16d158c8eeb11373a4c91d60e8b5c1d7c68d0f70f96763ebe1",
+      "parts": [
+        {
+          "path": "common-rootfs.tar.gz.part-000",
+          "size": 148896372,
+          "sha256": "1064891aaf98ec16d158c8eeb11373a4c91d60e8b5c1d7c68d0f70f96763ebe1"
+        }
+      ]
+    },
+    {
+      "path": "gpu-mineru.tar.gz",
+      "size": 5722341173,
+      "sha256": "4b66a30ed0a2cec22149a99239e8ad256bc63ddcd22afaf1d67710466278dd4a",
+      "parts": [
+        {
+          "path": "gpu-mineru.tar.gz.part-000",
+          "size": 1800000000,
+          "sha256": "a252e808810e50b995a3e12854df596101c988e41695fffc60c85221791bc420"
+        },
+        {
+          "path": "gpu-mineru.tar.gz.part-001",
+          "size": 1800000000,
+          "sha256": "b72fb98a27c1d2c2c9ec6aa9c0a7f871ad352461d154ffb6733cfe9f5a55fbf5"
+        },
+        {
+          "path": "gpu-mineru.tar.gz.part-002",
+          "size": 1800000000,
+          "sha256": "d52ba1d679f6e033dbf8009fd6adc5246f2832bc6949643d397884d771a306b3"
+        },
+        {
+          "path": "gpu-mineru.tar.gz.part-003",
+          "size": 322341173,
+          "sha256": "14ecb70ee3c0e0cc5c0de73bc1bc966e907ba0c7ec8297e80ac4f842f32f0674"
+        }
+      ]
+    },
+    {
+      "path": "gpu-ocr-assets.tar.gz",
+      "size": 2390976,
+      "sha256": "402e684e5dd19de78ed9a10903a601e6368ccfd63bd6705dc482b2a1d0f64915",
+      "parts": [
+        {
+          "path": "gpu-ocr-assets.tar.gz.part-000",
+          "size": 2390976,
+          "sha256": "402e684e5dd19de78ed9a10903a601e6368ccfd63bd6705dc482b2a1d0f64915"
+        }
+      ]
+    },
+    {
+      "path": "gpu-ocr-deps.tar.gz",
+      "size": 118250,
+      "sha256": "60c2fc05c29d4aef5d069e448243a4049efc2f74a8c47a9eb8bb1cb4785cf32d",
+      "parts": [
+        {
+          "path": "gpu-ocr-deps.tar.gz.part-000",
+          "size": 118250,
+          "sha256": "60c2fc05c29d4aef5d069e448243a4049efc2f74a8c47a9eb8bb1cb4785cf32d"
+        }
+      ]
+    },
+    {
+      "path": "gpu-paddle.tar.gz",
+      "size": 6581650896,
+      "sha256": "ea54ed1db49dd845906fefbbe927cc7168aee772a8e384af9bca0fdffb8ac890",
+      "parts": [
+        {
+          "path": "gpu-paddle.tar.gz.part-000",
+          "size": 1800000000,
+          "sha256": "90c4fe73640870e301ccc09261da915d2f0291666a42ef8b6f159fb2cd7f972c"
+        },
+        {
+          "path": "gpu-paddle.tar.gz.part-001",
+          "size": 1800000000,
+          "sha256": "55c1f541b86de74afc30594d29b07550c1d2d9ea3c6902c9595e7d936c168388"
+        },
+        {
+          "path": "gpu-paddle.tar.gz.part-002",
+          "size": 1800000000,
+          "sha256": "6539563daba5838ac7da5db73f68d836c718f23db7a3939d58ba09619bc08b6a"
+        },
+        {
+          "path": "gpu-paddle.tar.gz.part-003",
+          "size": 1181650896,
+          "sha256": "b2f81d82f800b053a8afbb524aed1a92de7420921d9650fcda6a132c35ca4d91"
+        }
+      ]
+    },
+    {
+      "path": "gpu-retrieval.tar.gz",
+      "size": 4334245806,
+      "sha256": "29b04aad9630bc2e3ea926249e82c084f60f5118939d5c9340f4f4971b723095",
+      "parts": [
+        {
+          "path": "gpu-retrieval.tar.gz.part-000",
+          "size": 1800000000,
+          "sha256": "77bffdb00c26520c72724e1717e83a6e9b9064d2adeb077767aeecaf8e7f28cd"
+        },
+        {
+          "path": "gpu-retrieval.tar.gz.part-001",
+          "size": 1800000000,
+          "sha256": "b96279bf5120a9d768cb1867ba1d679455362a6edfbd9805989689fbe2988253"
+        },
+        {
+          "path": "gpu-retrieval.tar.gz.part-002",
+          "size": 734245806,
+          "sha256": "838e25c044428b3cbca9e7598dfcc8ff4b837bae9f08bd75e1ab6d47c4d9bdb6"
+        }
+      ]
+    },
+    {
+      "path": "gpu-tools.tar.gz",
+      "size": 2435303,
+      "sha256": "32bba7bce14ab1b09f9f86d1fd838690bb6dcf87a0d6f0b6edd46bac52f3bbc3",
+      "parts": [
+        {
+          "path": "gpu-tools.tar.gz.part-000",
+          "size": 2435303,
+          "sha256": "32bba7bce14ab1b09f9f86d1fd838690bb6dcf87a0d6f0b6edd46bac52f3bbc3"
+        }
+      ]
+    },
+    {
+      "path": "gpu-usr.tar.gz",
+      "size": 251682526,
+      "sha256": "eee59bfb057bfe82bc3a1731f072ea45867fb2270493b32ec0550014de06ba31",
+      "parts": [
+        {
+          "path": "gpu-usr.tar.gz.part-000",
+          "size": 251682526,
+          "sha256": "eee59bfb057bfe82bc3a1731f072ea45867fb2270493b32ec0550014de06ba31"
+        }
+      ]
+    },
+    {
+      "path": "h2-classes.tar.gz",
+      "size": 8828,
+      "sha256": "32fecc611272b908d797a6000ef4631f8b28c1d2263f835462c83715579289c5",
+      "parts": [
+        {
+          "path": "h2-classes.tar.gz.part-000",
+          "size": 8828,
+          "sha256": "32fecc611272b908d797a6000ef4631f8b28c1d2263f835462c83715579289c5"
+        }
+      ]
+    },
+    {
+      "path": "java-trust.tar.gz",
+      "size": 97181,
+      "sha256": "0a2760b73874cb0e1c874d4154f6a6d6e84d6f26e04add88d3704bab5f9cf129",
+      "parts": [
+        {
+          "path": "java-trust.tar.gz.part-000",
+          "size": 97181,
+          "sha256": "0a2760b73874cb0e1c874d4154f6a6d6e84d6f26e04add88d3704bab5f9cf129"
+        }
+      ]
+    },
+    {
+      "path": "jre.tar.gz",
+      "size": 74913362,
+      "sha256": "1c4129e2999df11c52ef68f92dccb4c2a43c8595092c628b13b689e5127e6f6b",
+      "parts": [
+        {
+          "path": "jre.tar.gz.part-000",
+          "size": 74913362,
+          "sha256": "1c4129e2999df11c52ef68f92dccb4c2a43c8595092c628b13b689e5127e6f6b"
+        }
+      ]
+    },
+    {
+      "path": "source-env.tar.gz",
+      "size": 4340672021,
+      "sha256": "591a9ef7bc2055df98a08dd3a9fa551dd38feb157c9948c62cdf68ead381a285",
+      "parts": [
+        {
+          "path": "source-env.tar.gz.part-000",
+          "size": 1800000000,
+          "sha256": "4526f59324eacfd618af3ff22fd882b03dc675d33428838a1d0b2f1f5065fa66"
+        },
+        {
+          "path": "source-env.tar.gz.part-001",
+          "size": 1800000000,
+          "sha256": "3f671b65eb0d2aebcb7e4f6186dab294e59099a44460bcf832d0ced4965f7f6a"
+        },
+        {
+          "path": "source-env.tar.gz.part-002",
+          "size": 740672021,
+          "sha256": "af5ff8f820c287a17d576d48398c2ac27906eeaa38f7bae57fa6057cfe0b8903"
+        }
+      ]
+    },
+    {
+      "path": "source-identity-ocr.tar.gz",
+      "size": 119111150,
+      "sha256": "a92a7d0d01b76ff91f7ba3dcab9cafb392c13a0c7c014424fdbfd7dbb4daf21b",
+      "parts": [
+        {
+          "path": "source-identity-ocr.tar.gz.part-000",
+          "size": 119111150,
+          "sha256": "a92a7d0d01b76ff91f7ba3dcab9cafb392c13a0c7c014424fdbfd7dbb4daf21b"
+        }
+      ]
+    },
+    {
+      "path": "source-ocr-extra.tar.gz",
+      "size": 8311119,
+      "sha256": "783fd49bf947cf115d8a7fed760d6bdfef781b8ff044d624bf4021d95e1c31f9",
+      "parts": [
+        {
+          "path": "source-ocr-extra.tar.gz.part-000",
+          "size": 8311119,
+          "sha256": "783fd49bf947cf115d8a7fed760d6bdfef781b8ff044d624bf4021d95e1c31f9"
+        }
+      ]
+    },
+    {
+      "path": "source-ocr-gl.tar.gz",
+      "size": 1180300,
+      "sha256": "bd55f805e38ce50163b7936547ed949b68a155e8e959e3a1d350434f1ac9a0f7",
+      "parts": [
+        {
+          "path": "source-ocr-gl.tar.gz.part-000",
+          "size": 1180300,
+          "sha256": "bd55f805e38ce50163b7936547ed949b68a155e8e959e3a1d350434f1ac9a0f7"
+        }
+      ]
+    },
+    {
+      "path": "source-tools.tar.gz",
+      "size": 3030746,
+      "sha256": "ef118d41a4f29972f3db7846ad7b3fc21f08e48ad33f5a89d43be5e04abf38e7",
+      "parts": [
+        {
+          "path": "source-tools.tar.gz.part-000",
+          "size": 3030746,
+          "sha256": "ef118d41a4f29972f3db7846ad7b3fc21f08e48ad33f5a89d43be5e04abf38e7"
+        }
+      ]
+    }
+  ]
+}

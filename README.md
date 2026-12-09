@@ -6,18 +6,22 @@ ConSense 提供合约起草（Drafting）、审查（Vetting）、来源证据�
 
 ## 比赛容器交付
 
-五容器的打包、导入、部署、外置资产、相对路径、端口、配置项和已知缺口，见 [比赛五容器部署说明](docs/COMPETITION-DEPLOYMENT.md)。
+五容器的打包、导入、部署、外置资产、相对路径、端口、配置项和已知缺口，见 [比赛五容器部署说明](docs/COMPETITION-DEPLOYMENT.md)。运行分片及历史 LFS 文件从交付介质取得，文件位置、校验和恢复命令见 [离线资产清单与恢复](docs/OFFLINE-ASSETS.md)。
 
 以下路径相对于仓库根目录：
 
 | 路径 | 内容 |
 | --- | --- |
-| `competition-assets/images/` | 五个冻结镜像：`app.tar`、`source.tar`、`gpu.tar`、`h2.tar`、`qdrant.tar`，及 `SHA256SUMS` 校验文件 |
+| `competition-assets/images/` | 五个镜像归档：`app.tar`、`source.tar`、`gpu.tar`、`h2.tar`、`qdrant.tar`，及 `SHA256SUMS` 校验文件；App 和 H2 默认 Java 最大堆均为 32 GiB |
 | `competition-assets/templates/` | NTT、SCT、Word SCC 和 PDF SCC 四份默认模板 |
 | `competition-assets/drafting-pdf-reference/` | PDF SCC 的历史图谱候选，尚非完整人工确认的正确图谱 |
-| `competition-assets/models/mineru-r153-adapter/` | 使用 Git LFS 保存的重训 MinerU R153 适配权重；需配套基础模型使用 |
+| `competition-assets/models/` | Embedding、Reranker、Paddle、MinerU 模型及 R153 适配权重。大文件在仓库中保留历史 LFS 指针，实体从介质取得，分片模型按清单还原 |
+| `competition-assets/sl/` | 覆盖七个 SL 版本的两份 Qdrant 集合快照、来源及相关清单。快照和大型来源文件从介质取得，`six` 包含六个版本，`competition` 为比赛版 Batch 02 |
+| `competition-assets/runtime/` | App 发布物、H2 JAR 和 Qdrant 程序文件 |
+| `competition-assets/runtime-bundles/` | Linux 用户态、JRE、Python 环境和角色工具等外置依赖的恢复说明和清单。30 个运行分片存放在交付介质 |
+| `competition-assets/config/` | App 和 Source 环境变量样例，部署时需按现场配置填写 |
 
-五个镜像是启动壳，完整应用发布物、外置运行环境、模型和数据库需要另行提供。其余模型权重、运行依赖和纯 SL 数据库仍在整理，不能因为已有 tar 就认定可以独立部署。Drafting 图谱及三个模块的端到端验收也尚未完成。
+五个镜像是启动壳，已有资产还需按部署说明核验、还原并挂载。H2 初始化数据库、真实 Qwen 服务、现场配置和 GPU 驱动仍须准备，两份 SL 快照也须在目标 Qdrant 中恢复并重绑来源。仓库内 PDF SCC 图谱只是历史候选，四份模板的图谱完整性及三个模块的端到端验收尚未完成。
 
 部署说明中的目录以部署根目录为基准；宿主机的相对路径需要先解析成绝对路径，再用于 Docker 挂载。目标容器内路径、挂载模式、配置文件、端口及需现场填写的变量均在部署说明中列出。密钥和口令由现场单独注入，不放在仓库里。
 
